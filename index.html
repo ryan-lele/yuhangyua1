@@ -1,54 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh">
 <head>
   <meta charset="UTF-8">
-  <title>通用 AR 宇航员 Demo</title>
-  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AR 测试 - 宇航员</title>
+  <!-- 引入 model-viewer -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
   <style>
-    body {
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      background: #f0f8ff;
-      font-family: sans-serif;
-    }
-    h2 {
-      margin: 10px;
-    }
-    model-viewer {
-      width: 100%;
-      height: 90vh;
-      background-color: #fff;
+    body { margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background: #111; }
+    #custom-ar-button {
+      background: #007AFF; color: white; border: none;
+      padding: 12px 20px; font-size: 18px; border-radius: 8px;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
 
-  <h2>👨‍🚀 点击宇航员变大/变小</h2>
-
-  <model-viewer id="astronaut"
+  <!-- 隐藏的 model-viewer，用来触发 AR -->
+  <model-viewer id="hidden-viewer"
     src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
     ios-src="https://modelviewer.dev/shared-assets/models/Astronaut.usdz"
     ar
     ar-modes="scene-viewer quick-look webxr"
+    loading="lazy"
     camera-controls
-    auto-rotate
-    interaction-prompt="click">
+    style="width:0; height:0; visibility:hidden;">
   </model-viewer>
 
-  <script>
-    const viewer = document.getElementById('astronaut');
-    let zoomed = false;
+  <!-- 自定义按钮 -->
+  <button id="custom-ar-button">🚀 打开 AR</button>
 
-    // 点击互动：放大/缩小
-    viewer.addEventListener('click', () => {
-      if (!zoomed) {
-        viewer.scale = '2 2 2';   // 放大一倍
-      } else {
-        viewer.scale = '1 1 1';   // 恢复原始大小
-      }
-      zoomed = !zoomed;
+  <script type="module">
+    const customArButton = document.getElementById('custom-ar-button');
+    const hiddenViewer = document.getElementById('hidden-viewer');
+
+    customArButton.addEventListener('click', () => {
+      hiddenViewer.activateAR();
     });
   </script>
 
